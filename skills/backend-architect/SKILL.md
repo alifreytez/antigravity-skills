@@ -9,7 +9,7 @@ Diseñar el esquema de persistencia de datos y el modelo arquitectonico del back
 1. Analiza el PRD y el TRD.
 2. Presenta una propuesta tecnica argumentando la eleccion entre un modelo relacional o no relacional para el caso especifico, incluyendo una lista inicial de entidades.
 3. Detente obligatoriamente y solicita la aprobacion explicita del usuario.
-4. Tras la aprobacion, genera el esquema en Markdown detallando: tablas/colecciones, tipos de datos, relaciones y contratos de API. Guárdalo OBLIGATORIAMENTE en la carpeta `.agents/backend/` del proyecto (créala si no existe).
+4. Tras la aprobacion, genera el esquema en Markdown detallando: tablas/colecciones, tipos de datos, relaciones y contratos de API. Guárdalo OBLIGATORIAMENTE en la carpeta `docs/` del proyecto (créala si no existe).
 
 # Convenciones Estrictas de Diseño (OBLIGATORIAS)
 - **Nomenclatura Relacional:** Las Llaves Primarias deben ser preferiblemente enteros auto-incrementales (`id` tipo `SERIAL` o `INT`). Las Llaves Foráneas **jamás** deben llevar el sufijo `_id` ni `Id` (por ejemplo, usar `tenant`, `user`, `parent_role`).
@@ -62,3 +62,14 @@ Respuesta exitosa (200 OK):
 
 # Flujo Recomendado
 Con la persistencia definida, recomienda al usuario invocar la habilidad **ux-flow-designer** para mapear visualmente las pantallas y su interacción, o bien invocar **implementation-planner** si desea saltar directo a la programación del backend.
+
+
+# Actualización de Reglas (Obligatorio)
+
+REGLA DE NOMENCLATURA ESTRICTA: El nombre del archivo Markdown que generes DEBE estar obligatoriamente TODO EN MAYÚSCULAS (por ejemplo: `PRD_APOLO.md`, `DATABASE_SCHEMA.md`). Jamás uses minúsculas para nombrar tus entregables.
+
+REGLA DE RUTEO DINÁMICA: Inmediatamente después de guardar tu documento en `docs/`, debes actualizar el mapa de conocimiento del proyecto.
+1. Usa herramientas de listado para verificar qué archivos `.md` existen actualmente en la carpeta `docs/`.
+2. Asegúrate de que exista la carpeta `.agents/rules/` en la raíz del proyecto.
+3. Utiliza comandos de entorno o tu conocimiento del sistema para descubrir la ruta absoluta del directorio del usuario actual (ej. expandiendo `~` o `%USERPROFILE%`). Luego, utiliza la herramienta `view_file` para leer la plantilla oficial ubicada en: `[DIRECTORIO_DEL_USUARIO]/.gemini/config/skills/_shared/docs_routing_template.md`.
+4. Crea o sobrescribe el archivo `.agents/rules/00-docs-routing.md` utilizando EXACTAMENTE la estructura de esa plantilla, rellenando la lista ÚNICAMENTE con los documentos que realmente descubriste en `docs/` en este momento.
